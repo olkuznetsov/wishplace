@@ -79,7 +79,7 @@ export default function ProfilePage({ isSaved, visitedIds }) {
   const C = 2 * Math.PI * R
 
   return (
-    <div className="min-h-screen pb-32">
+    <div className="min-h-screen pb-32 lg:pb-20">
       {/* night-sky header */}
       <div className="relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-[#0B0F26] via-ink-sky to-ink" />
@@ -94,7 +94,7 @@ export default function ProfilePage({ isSaved, visitedIds }) {
           style={{ background: 'radial-gradient(ellipse at center, #A78BFA 0%, transparent 70%)', filter: 'blur(44px)' }}
         />
 
-        <div className="relative z-10 px-5 pt-12 pb-8">
+        <div className="relative z-10 px-5 pt-12 pb-8 lg:px-10 lg:pt-10 lg:pb-12 lg:max-w-[1200px] lg:mx-auto">
           <div className="flex items-center justify-between mb-6">
             <span className="font-display italic text-lg text-gold-gradient">{t('pr.passport')}</span>
             <motion.button
@@ -139,7 +139,7 @@ export default function ProfilePage({ isSaved, visitedIds }) {
             </div>
 
             <div className="flex-1 min-w-0">
-              <h1 className="font-display text-2xl text-cream leading-tight">{userProfile.name}</h1>
+              <h1 className="font-display text-2xl lg:text-4xl text-cream leading-tight">{userProfile.name}</h1>
               <p className="text-faint text-sm">{userProfile.username}</p>
               <p className="text-muted text-sm mt-1.5 leading-snug">{pick(userProfile, 'bio')}</p>
             </div>
@@ -161,7 +161,7 @@ export default function ProfilePage({ isSaved, visitedIds }) {
       </div>
 
       {/* stats */}
-      <div className="px-5 mt-4">
+      <div className="px-5 lg:px-10 mt-4 lg:max-w-[1200px] lg:mx-auto">
         <div className="grid grid-cols-4 gap-2">
           <StatCard icon={MapPin}      value={savedCount}          label={t('pr.pinned')}  color="gold" />
           <StatCard icon={Eye}         value={visitedCount}        label={t('pr.lived')}   color="mint" />
@@ -171,7 +171,7 @@ export default function ProfilePage({ isSaved, visitedIds }) {
       </div>
 
       {/* stamps */}
-      <div className="mt-7 px-5">
+      <div className="mt-7 px-5 lg:px-10 lg:max-w-[1200px] lg:mx-auto">
         <div className="flex items-baseline justify-between mb-3">
           <h2 className="font-display text-cream text-xl">{t('pr.stamps')}</h2>
           <button
@@ -189,7 +189,7 @@ export default function ProfilePage({ isSaved, visitedIds }) {
       </div>
 
       {/* top categories */}
-      <div className="mt-7 px-5">
+      <div className="mt-7 px-5 lg:px-10 lg:max-w-[1200px] lg:mx-auto">
         <h2 className="font-display text-cream text-xl mb-3">{t('pr.drawnTo')}</h2>
         <div className="flex gap-2 flex-wrap">
           {userProfile.topCategories.map(cat => {
@@ -214,7 +214,7 @@ export default function ProfilePage({ isSaved, visitedIds }) {
       </div>
 
       {/* settings shortcut */}
-      <div className="mt-7 px-5">
+      <div className="mt-7 px-5 lg:px-10 lg:max-w-[1200px] lg:mx-auto">
         <motion.button
           whileTap={{ scale: 0.97 }}
           onClick={() => setSettingsOpen(true)}

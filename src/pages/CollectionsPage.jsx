@@ -105,9 +105,9 @@ export default function CollectionsPage({ isSaved, toggleSave, isVisited, toggle
   )
 
   return (
-    <div className="min-h-screen pb-32">
+    <div className="min-h-screen pb-32 lg:pb-20 lg:max-w-[1400px] lg:mx-auto lg:px-10">
       {/* header */}
-      <div className="px-5 pt-12 pb-4 sticky top-0 z-20 bg-ink/85 backdrop-blur-xl">
+      <div className="px-5 pt-12 pb-4 sticky top-0 z-20 bg-ink/85 backdrop-blur-xl lg:px-0 lg:pt-10 lg:static lg:bg-transparent lg:backdrop-blur-none">
         <AnimatePresence mode="wait">
           {activeCollection ? (
             <motion.div
@@ -162,7 +162,7 @@ export default function CollectionsPage({ isSaved, toggleSave, isVisited, toggle
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="px-5 mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4"
+            className="px-5 lg:px-0 mt-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 lg:gap-6"
           >
             {collectionPlaces.map((place, i) => (
               <PlaceCard
@@ -181,13 +181,13 @@ export default function CollectionsPage({ isSaved, toggleSave, isVisited, toggle
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="px-5 mt-2"
+            className="px-5 lg:px-0 mt-2"
           >
             {/* all saved — the golden card */}
             <motion.div
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
-              className="relative overflow-hidden rounded-3xl p-5 mb-7 cursor-pointer btn-gold"
+              className="relative overflow-hidden rounded-3xl p-5 lg:p-7 mb-7 cursor-pointer btn-gold"
               onClick={() => setActiveCollection({
                 id: 'all',
                 name: t('col.allSaved'),
@@ -214,7 +214,7 @@ export default function CollectionsPage({ isSaved, toggleSave, isVisited, toggle
             </motion.div>
 
             {/* deck grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-7">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-4 lg:gap-x-6 gap-y-7 lg:gap-y-9">
               {collections.map((collection, i) => (
                 <CollectionCard
                   key={collection.id}

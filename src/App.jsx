@@ -12,6 +12,7 @@ import { useSavedPlaces } from './hooks/useSavedPlaces'
 import { LanguageProvider, useLang } from './lib/i18n'
 import { PlacesProvider } from './context/PlacesContext'
 import AddPlaceSheet from './components/AddPlaceSheet'
+import SideNav from './components/SideNav'
 import { Plus } from 'lucide-react'
 
 /** Depth-aware page transition: pages settle in from slightly behind the glass */
@@ -36,7 +37,7 @@ function AddPlaceFab({ onOpen }) {
       whileTap={{ scale: 0.88 }}
       onClick={onOpen}
       aria-label={t('add.fab')}
-      className="fixed bottom-24 right-5 z-40 w-14 h-14 rounded-full btn-gold flex items-center justify-center shadow-pop"
+      className="lg:hidden fixed bottom-24 right-5 z-40 w-14 h-14 rounded-full btn-gold flex items-center justify-center shadow-pop"
     >
       <Plus size={24} strokeWidth={2.6} />
     </motion.button>
@@ -57,7 +58,8 @@ export default function App() {
       <LanguageProvider>
       <PlacesProvider>
       <ToastProvider>
-        <div className="max-w-lg mx-auto relative bg-ink text-cream min-h-screen ring-1 ring-white/5 shadow-[0_0_90px_rgba(0,0,0,0.85)]">
+        <SideNav onAddPlace={() => setAddOpen(true)} />
+        <div className="relative bg-ink text-cream min-h-screen max-w-lg mx-auto ring-1 ring-white/5 shadow-[0_0_90px_rgba(0,0,0,0.85)] lg:max-w-none lg:mx-0 lg:ml-64 lg:ring-0 lg:shadow-none">
           <AnimatePresence mode="wait">
             <Routes location={location} key={location.pathname}>
               <Route path="/" element={<PageShell><HomePage {...placesState} /></PageShell>} />

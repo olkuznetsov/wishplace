@@ -4,6 +4,7 @@ import { Search, UserPlus, MapPin, Star, Heart, MessageCircle, Share2, X, Check 
 import { friends, activityFeed } from '../data/mockData'
 import { useToast } from '../components/Toast'
 import { useLang } from '../lib/i18n'
+import useIsDesktop from '../lib/useIsDesktop'
 
 const suggestedUsers = [
   { id: 10, name: 'Mia Park', username: '@mia.p', initials: 'M', color: '#FB7185' },
@@ -15,6 +16,7 @@ function AddFriendSheet({ isOpen, onClose }) {
   const showToast = useToast()
   const { t } = useLang()
   const [query, setQuery] = useState('')
+  const isDesktop = useIsDesktop()
   const [sent, setSent] = useState(new Set())
 
   useEffect(() => {
@@ -46,12 +48,14 @@ function AddFriendSheet({ isOpen, onClose }) {
             className="fixed inset-0 bg-black/70 backdrop-blur-sm z-[80]"
           />
           <motion.div
-            initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }}
+            initial={isDesktop ? { opacity: 0, scale: 0.96 } : { y: '100%' }}
+            animate={isDesktop ? { opacity: 1, scale: 1 } : { y: 0 }}
+            exit={isDesktop ? { opacity: 0, scale: 0.97 } : { y: '100%' }}
             transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-            className="fixed bottom-0 left-0 right-0 z-[90] max-w-lg mx-auto bg-ink-2 rounded-t-[28px] max-h-[80vh] overflow-y-auto hairline-t shadow-pop"
+            className="fixed bottom-0 left-0 right-0 z-[90] max-w-lg mx-auto bg-ink-2 rounded-t-[28px] max-h-[80vh] overflow-y-auto hairline-t shadow-pop lg:inset-0 lg:m-auto lg:h-fit lg:max-w-2xl lg:rounded-[28px] lg:max-h-[86vh] lg:border lg:border-white/[0.07]"
           >
             <div className="flex justify-center py-3">
-              <div className="w-10 h-1 rounded-full bg-white/20" />
+              <div className="w-10 h-1 rounded-full bg-white/20 lg:hidden" />
             </div>
             <div className="px-5 pb-10">
               <div className="flex items-center justify-between mb-5">
@@ -307,9 +311,9 @@ export default function FriendsPage() {
   )
 
   return (
-    <div className="min-h-screen pb-32">
+    <div className="min-h-screen pb-32 lg:pb-20 lg:max-w-[1400px] lg:mx-auto lg:px-10">
       {/* header */}
-      <div className="px-5 pt-12 pb-3 sticky top-0 z-20 bg-ink/85 backdrop-blur-xl">
+      <div className="px-5 pt-12 pb-3 sticky top-0 z-20 bg-ink/85 backdrop-blur-xl lg:px-0 lg:pt-10 lg:static lg:bg-transparent lg:backdrop-blur-none">
         <div className="flex items-center justify-between mb-4">
           <h1 className="font-display text-2xl text-cream">{t('fr.title')}</h1>
           <motion.button
@@ -323,7 +327,7 @@ export default function FriendsPage() {
         </div>
 
         {/* tabs */}
-        <div className="flex gap-1 p-1 bg-ink-3/70 rounded-2xl hairline">
+        <div className="flex gap-1 p-1 bg-ink-3/70 rounded-2xl hairline lg:max-w-md">
           {['feed', 'friends'].map(tab2 => (
             <button
               key={tab2}
@@ -348,15 +352,15 @@ export default function FriendsPage() {
 
       <AnimatePresence mode="wait">
         {tab === 'feed' ? (
-          <div key="feed" className="px-5 mt-4">
+          <div key="feed" className="px-5 lg:px-0 mt-4 lg:max-w-3xl">
             {activityFeed.map((activity, i) => (
               <ActivityItem key={activity.id} activity={activity} index={i} />
             ))}
           </div>
         ) : (
-          <div key="friends" className="px-5 mt-4">
+          <div key="friends" className="px-5 lg:px-0 mt-4">
             {/* search friends */}
-            <div className="relative mb-4">
+            <div className="relative mb-4 lg:max-w-md">
               <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-faint" />
               <input
                 type="text"
@@ -399,7 +403,7 @@ export default function FriendsPage() {
 
             {/* friends list */}
             <h3 className="font-display text-cream text-lg mb-3">{t('fr.yourFriends', { n: filteredFriends.length })}</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 lg:gap-4">
               {filteredFriends.map(friend => (
                 <FriendCard key={friend.id} friend={friend} />
               ))}

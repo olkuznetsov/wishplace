@@ -7,11 +7,13 @@ import { searchPlaces, toPlace } from '../lib/osm'
 import { usePlaces } from '../context/PlacesContext'
 import { useToast } from './Toast'
 import { useLang } from '../lib/i18n'
+import useIsDesktop from '../lib/useIsDesktop'
 import { buzz } from '../lib/haptics'
 
 export default function AddPlaceSheet({ isOpen, onClose, onAdded }) {
   const { t, lang } = useLang()
   const { addPlace, myPlaces } = usePlaces()
+  const isDesktop = useIsDesktop()
   const showToast = useToast()
   const [query, setQuery] = useState('')
   const [results, setResults] = useState([])
@@ -73,16 +75,16 @@ export default function AddPlaceSheet({ isOpen, onClose, onAdded }) {
             className="fixed inset-0 bg-black/70 backdrop-blur-sm z-[80]"
           />
           <motion.div
-            initial={{ y: '100%' }}
-            animate={{ y: 0 }}
-            exit={{ y: '100%' }}
+            initial={isDesktop ? { opacity: 0, scale: 0.96 } : { y: '100%' }}
+            animate={isDesktop ? { opacity: 1, scale: 1 } : { y: 0 }}
+            exit={isDesktop ? { opacity: 0, scale: 0.97 } : { y: '100%' }}
             transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-            className="fixed bottom-0 left-0 right-0 z-[90] max-w-lg mx-auto bg-ink-2 rounded-t-[28px] h-[78vh] overflow-y-auto hairline-t shadow-pop"
+            className="fixed bottom-0 left-0 right-0 z-[90] max-w-lg mx-auto bg-ink-2 rounded-t-[28px] h-[78vh] overflow-y-auto hairline-t shadow-pop lg:inset-0 lg:m-auto lg:h-fit lg:max-w-2xl lg:rounded-[28px] lg:max-h-[86vh] lg:border lg:border-white/[0.07]"
             role="dialog"
             aria-label={t('add.title')}
           >
             <div className="flex justify-center py-3">
-              <div className="w-10 h-1 rounded-full bg-white/20" />
+              <div className="w-10 h-1 rounded-full bg-white/20 lg:hidden" />
             </div>
             <div className="px-5 pb-10">
               <div className="flex items-center justify-between mb-1.5">

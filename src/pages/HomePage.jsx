@@ -107,7 +107,7 @@ function HeroScene() {
 
   return (
     <div
-      className="relative h-[440px] overflow-hidden bg-ink-sky"
+      className="relative h-[440px] lg:h-[600px] overflow-hidden bg-ink-sky"
       onMouseMove={handlePointer}
       onMouseLeave={() => hx.set(0)}
     >
@@ -144,7 +144,7 @@ function HeroScene() {
           className="absolute -top-28 left-1/2 -translate-x-1/2 w-[480px] h-64 pointer-events-none"
           style={{ background: 'radial-gradient(ellipse at center 85%, rgba(239,179,92,0.34) 0%, rgba(239,179,92,0.10) 45%, transparent 72%)', filter: 'blur(4px)' }}
         />
-        <svg viewBox="0 0 375 140" preserveAspectRatio="none" className="w-full h-36 block relative">
+        <svg viewBox="0 0 375 140" preserveAspectRatio="none" className="w-full h-36 lg:h-64 block relative">
           <path
             d="M0,140 L0,86 L46,44 L92,80 L138,30 L186,74 L232,48 L286,88 L330,58 L375,76 L375,140 Z"
             fill="#161B33"
@@ -170,7 +170,7 @@ function HeroScene() {
 
       {/* front ridge */}
       <motion.div style={{ y: frontRidgeY, x: frontRidgeX }} className="absolute -inset-x-8 -bottom-px">
-        <svg viewBox="0 0 375 110" preserveAspectRatio="none" className="w-full h-28 block">
+        <svg viewBox="0 0 375 110" preserveAspectRatio="none" className="w-full h-28 lg:h-52 block">
           <path
             d="M0,110 L0,74 L52,38 L104,68 L160,22 L214,62 L268,40 L322,72 L375,52 L375,110 Z"
             fill="#0A0D1A"
@@ -181,11 +181,11 @@ function HeroScene() {
       {/* foreground content */}
       <motion.div
         style={{ opacity: contentOpacity, y: contentY }}
-        className="relative z-10 flex flex-col justify-end h-full px-5 pb-8"
+        className="relative z-10 flex flex-col justify-end h-full px-5 pb-8 lg:px-10 lg:pb-16 lg:max-w-[1500px] lg:mx-auto lg:w-full"
       >
         {/* top bar */}
-        <div className="absolute top-0 left-0 right-0 flex items-center justify-between px-5 pt-12">
-          <span className="font-display italic text-2xl text-gold-gradient">Wishplace</span>
+        <div className="absolute top-0 left-0 right-0 flex items-center justify-between px-5 pt-12 lg:px-10 lg:pt-8">
+          <span className="font-display italic text-2xl text-gold-gradient lg:hidden">Wishplace</span>
           <motion.button
             whileTap={{ scale: 0.9 }}
             aria-label={t('toast.notifSoon')}
@@ -197,10 +197,10 @@ function HeroScene() {
           </motion.button>
         </div>
 
-        <p className="text-gold-soft/80 text-[11px] font-semibold tracking-[0.28em] uppercase mb-2">
+        <p className="text-gold-soft/80 text-[11px] lg:text-xs font-semibold tracking-[0.28em] uppercase mb-2 lg:mb-3">
           {t('home.eyebrow')}
         </p>
-        <h1 className="font-display text-cream text-[2.6rem] leading-[1.08]">
+        <h1 className="font-display text-cream text-[2.6rem] lg:text-[4.5rem] leading-[1.08] lg:max-w-3xl">
           {t('home.greeting')}{' '}
           <em className="text-gold-gradient not-italic font-display italic">
             {userProfile.name.split(' ')[0]}
@@ -210,7 +210,7 @@ function HeroScene() {
         {/* friends strip — this is a social app, say it up front */}
         <button
           onClick={() => navigate('/friends')}
-          className="flex items-center gap-2.5 mt-4 text-left w-fit"
+          className="flex items-center gap-2.5 mt-4 lg:mt-6 text-left w-fit"
         >
           <div className="flex -space-x-2.5">
             {friends.slice(0, 3).map(f => (
@@ -310,11 +310,14 @@ export default function HomePage({ isSaved, toggleSave, isVisited, toggleVisited
   const isFiltering = searchQuery.trim() !== '' || category !== 'all'
 
   return (
-    <div className="min-h-screen pb-32">
+    <div className="min-h-screen pb-32 lg:pb-20">
       <HeroScene />
 
+      {/* desktop reading container */}
+      <div className="lg:max-w-[1500px] lg:mx-auto lg:px-10">
+
       {/* search — floating over the ridge line */}
-      <div className="px-5 -mt-7 relative z-20">
+      <div className="px-5 -mt-7 relative z-20 lg:px-0 lg:-mt-9 lg:max-w-xl">
         <div className="relative">
           <Search size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-faint" />
           <input
@@ -337,20 +340,26 @@ export default function HomePage({ isSaved, toggleSave, isVisited, toggleVisited
         </div>
       </div>
 
-      <div className="mt-4">
+      <div className="mt-4 lg:-mx-2">
         <CategoryFilter active={category} onChange={setCategory} />
       </div>
 
+      {/* desktop: picks on the left, activity rail on the right */}
+      <div className={`lg:grid lg:gap-10 lg:items-start lg:mt-6 ${
+        isFiltering ? 'lg:grid-cols-1' : 'lg:grid-cols-[minmax(0,1fr)_370px]'
+      }`}>
+
+      <aside className="lg:order-2 lg:space-y-2">
       {!isFiltering && (
         <>
-          <div className="mt-2">
+          <div className="mt-2 lg:mt-0">
             <JourneyStrip savedCount={savedIds.size} visitedCount={visitedIds.size} />
           </div>
 
           {/* wishlist deck — swipeable 3D stack */}
           {wishlist.length > 0 && (
             <div className="mt-8">
-              <div className="flex items-baseline justify-between px-5 mb-3">
+              <div className="flex items-baseline justify-between px-5 lg:px-0 mb-3">
                 <h2 className="font-display text-cream text-xl">
                   {t('home.upNext')} <em className="text-gold-gradient">{t('home.upNextAccent')}</em>
                 </h2>
@@ -362,7 +371,7 @@ export default function HomePage({ isSaved, toggleSave, isVisited, toggleVisited
 
           {/* the whole wishlist is lived — a small golden moment */}
           {wishlist.length === 0 && savedIds.size > 0 && (
-            <div className="mt-8 mx-5 glass-panel rounded-3xl p-6 text-center shadow-depth">
+            <div className="mt-8 mx-5 lg:mx-0 glass-panel rounded-3xl p-6 text-center shadow-depth">
               <p className="text-gold text-2xl mb-1">✦</p>
               <p className="font-display text-cream text-xl">{t('home.allLived')}</p>
               <p className="text-faint text-sm mt-1">{t('home.allLivedSub')}</p>
@@ -371,7 +380,7 @@ export default function HomePage({ isSaved, toggleSave, isVisited, toggleVisited
 
           {/* friend activity */}
           <div className="mt-8">
-            <div className="flex items-center justify-between px-5 mb-3">
+            <div className="flex items-center justify-between px-5 lg:px-0 mb-3">
               <h2 className="font-display text-cream text-xl">{t('home.friendsSaving')}</h2>
               <button
                 onClick={() => navigate('/friends')}
@@ -380,11 +389,11 @@ export default function HomePage({ isSaved, toggleSave, isVisited, toggleVisited
                 {t('home.seeAll')} <ChevronRight size={13} />
               </button>
             </div>
-            <div className="flex gap-3 overflow-x-auto no-scrollbar px-5">
+            <div className="flex gap-3 overflow-x-auto no-scrollbar edge-fade-x px-5 lg:flex-col lg:overflow-visible lg:px-0 lg-no-mask">
               {activityFeed.slice(0, 4).map(activity => (
                 <div
                   key={activity.id}
-                  className="flex-shrink-0 w-72 bg-ink-2 rounded-3xl p-4 hairline shadow-depth"
+                  className="flex-shrink-0 w-72 lg:w-full bg-ink-2 rounded-3xl p-4 hairline shadow-depth"
                 >
                   <div className="flex items-center gap-2.5">
                     <img
@@ -430,9 +439,9 @@ export default function HomePage({ isSaved, toggleSave, isVisited, toggleVisited
           </div>
         </>
       )}
+      </aside>
 
-      {/* picks */}
-      <div className={`px-5 ${isFiltering ? 'mt-4' : 'mt-9'}`}>
+      <main className={`lg:order-1 px-5 lg:px-0 ${isFiltering ? 'mt-4 lg:mt-0' : 'mt-9 lg:mt-0'}`}>
         <div className="flex items-baseline justify-between mb-4">
           <h2 className="font-display text-cream text-xl">
             {searchQuery.trim()
@@ -443,7 +452,7 @@ export default function HomePage({ isSaved, toggleSave, isVisited, toggleVisited
           </h2>
           <span className="text-xs text-faint">{t('home.places', { n: filtered.length })}</span>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 lg:gap-5">
           {filtered.map((place, i) => (
             <PlaceCard
               key={place.id}
@@ -462,6 +471,9 @@ export default function HomePage({ isSaved, toggleSave, isVisited, toggleVisited
             <p className="text-faint text-sm mt-1">{t('home.emptySub')}</p>
           </motion.div>
         )}
+      </main>
+
+      </div>
       </div>
 
       <PlaceDetail

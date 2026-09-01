@@ -8,10 +8,12 @@ import { buzz } from '../lib/haptics'
 import AddToCollectionModal from './AddToCollectionModal'
 import { categoryMeta } from '../data/mockData'
 import { useLang } from '../lib/i18n'
+import useIsDesktop from '../lib/useIsDesktop'
 
 export default function PlaceDetail({ place, isOpen, onClose, isSaved, onToggleSave, isVisited, onToggleVisited }) {
   const showToast = useToast()
   const { removePlace } = usePlaces()
+  const isDesktop = useIsDesktop()
   const { t, pick, price } = useLang()
   const [photoIndex, setPhotoIndex] = useState(0)
   const [collectionOpen, setCollectionOpen] = useState(false)
@@ -73,11 +75,11 @@ export default function PlaceDetail({ place, isOpen, onClose, isSaved, onToggleS
             />
 
             <motion.div
-              initial={{ y: '100%' }}
-              animate={{ y: 0 }}
-              exit={{ y: '100%' }}
+              initial={isDesktop ? { opacity: 0, scale: 0.96 } : { y: '100%' }}
+              animate={isDesktop ? { opacity: 1, scale: 1 } : { y: 0 }}
+              exit={isDesktop ? { opacity: 0, scale: 0.97 } : { y: '100%' }}
               transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-              className="fixed bottom-0 left-0 right-0 z-[70] max-w-lg mx-auto bg-ink-2 rounded-t-[28px] max-h-[92vh] overflow-y-auto hairline-t shadow-pop"
+              className="fixed bottom-0 left-0 right-0 z-[70] max-w-lg mx-auto bg-ink-2 rounded-t-[28px] max-h-[92vh] overflow-y-auto hairline-t shadow-pop lg:inset-0 lg:m-auto lg:h-fit lg:max-w-2xl lg:rounded-[28px] lg:max-h-[86vh] lg:border lg:border-white/[0.07]"
               role="dialog"
               aria-label={name}
             >
@@ -107,7 +109,7 @@ export default function PlaceDetail({ place, isOpen, onClose, isSaved, onToggleS
                 <div className="absolute inset-0 bg-gradient-to-t from-ink-2 via-ink-2/20 to-black/30" />
 
                 <div className="absolute top-0 inset-x-0 flex justify-center pt-3">
-                  <div className="w-10 h-1 rounded-full bg-white/25" />
+                  <div className="w-10 h-1 rounded-full bg-white/25 lg:hidden" />
                 </div>
 
                 {place.photos?.length > 1 && (

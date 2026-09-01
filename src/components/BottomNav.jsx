@@ -14,7 +14,7 @@ const navItems = [
 export default function BottomNav() {
   const { t } = useLang()
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 pointer-events-none pb-[max(env(safe-area-inset-bottom),0.75rem)] px-5">
+    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-50 pointer-events-none pb-[max(env(safe-area-inset-bottom),0.75rem)] px-5">
       <div className="pointer-events-auto max-w-md mx-auto glass-panel shadow-pop rounded-[26px] flex items-center justify-around px-2 py-2">
         {navItems.map(({ to, icon: Icon, key }) => (
           <NavLink

@@ -124,6 +124,12 @@
   font-family: var(--font-sans) !important;
 }
 
+/* OSM ships only light tiles — invert them into the Dusk Atlas palette.
+   Only the tile pane is filtered, so markers keep their real colours. */
+.leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.86) contrast(0.92) saturate(0.6);
+}
+
 .leaflet-popup-content-wrapper {
   background: #141927;
   color: #F1EDE2;
@@ -196,4 +202,9 @@
 .edge-fade-x {
   mask-image: linear-gradient(to right, transparent, black 18px, black calc(100% - 28px), transparent);
   -webkit-mask-image: linear-gradient(to right, transparent, black 18px, black calc(100% - 28px), transparent);
+}
+
+/* rows that stop scrolling horizontally on desktop shouldn't stay masked */
+@media (min-width: 1024px) {
+  .edge-fade-x.lg-no-mask { mask-image: none; -webkit-mask-image: none; }
 }

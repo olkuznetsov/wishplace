@@ -9,6 +9,7 @@ import PlaceDetail from '../components/PlaceDetail'
 import { categoryMeta } from '../data/mockData'
 import { usePlaces } from '../context/PlacesContext'
 import { useLang } from '../lib/i18n'
+import useIsDesktop from '../lib/useIsDesktop'
 import { useToast } from '../components/Toast'
 
 function createMarkerIcon(category) {
@@ -49,6 +50,7 @@ const userIcon = L.divIcon({
 
 export default function ExplorePage({ isSaved, toggleSave, isVisited, toggleVisited }) {
   const { t } = useLang()
+  const isDesktop = useIsDesktop()
   const { allPlaces } = usePlaces()
   const showToast = useToast()
   const [view, setView] = useState('map')
@@ -84,13 +86,13 @@ export default function ExplorePage({ isSaved, toggleSave, isVisited, toggleVisi
   )
 
   return (
-    <div className="min-h-screen pb-32">
+    <div className="min-h-screen pb-32 lg:pb-8 lg:max-w-[1600px] lg:mx-auto lg:px-8">
       {/* header */}
-      <div className="sticky top-0 z-30 bg-ink/85 backdrop-blur-xl border-b border-white/[0.06]">
-        <div className="px-5 pt-12 pb-3">
+      <div className="sticky top-0 z-30 bg-ink/85 backdrop-blur-xl border-b border-white/[0.06] lg:static lg:bg-transparent lg:backdrop-blur-none lg:border-0">
+        <div className="px-5 pt-12 pb-3 lg:px-0 lg:pt-10">
           <div className="flex items-center justify-between mb-3">
             <h1 className="font-display text-2xl text-cream">{t('explore.title')}</h1>
-            <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-ink-3/70 hairline">
+            <div className="lg:hidden flex items-center gap-1.5 p-1 rounded-2xl bg-ink-3/70 hairline">
               {[
                 { id: 'map', icon: MapIcon, label: 'Map view' },
                 { id: 'list', icon: List, label: 'List view' },
@@ -135,17 +137,19 @@ export default function ExplorePage({ isSaved, toggleSave, isVisited, toggleVisi
         <CategoryFilter active={category} onChange={setCategory} />
       </div>
 
-      <AnimatePresence mode="wait">
-        {view === 'map' ? (
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-6 lg:items-start lg:mt-4">
+      <AnimatePresence initial={false}>
+        {(isDesktop || view === 'map') && (
           <motion.div
             key="map"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            className="lg:order-1 lg:sticky lg:top-6"
           >
             {/* isolate: contain Leaflet's z-indexes (400-1000) so fixed sheets stack above the map */}
             <div
-              className="relative isolate z-0 mx-4 mt-4 rounded-3xl overflow-hidden hairline shadow-pop"
+              className="relative isolate z-0 mx-4 mt-4 lg:mx-0 lg:mt-0 rounded-3xl overflow-hidden hairline shadow-pop lg:h-[calc(100vh-9rem)]"
               style={{ height: 'calc(100vh - 350px)', minHeight: 380 }}
             >
               <MapContainer
@@ -154,9 +158,11 @@ export default function ExplorePage({ isSaved, toggleSave, isVisited, toggleVisi
                 style={{ height: '100%', width: '100%' }}
                 zoomControl={false}
               >
+                {/* CARTO now watermarks keyless tiles, so we darken plain OSM in CSS instead */}
                 <TileLayer
-                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
-                  url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                  url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+                  maxZoom={19}
                 />
                 {filtered.map(place => (
                   <Marker
@@ -191,16 +197,18 @@ export default function ExplorePage({ isSaved, toggleSave, isVisited, toggleVisi
               </div>
             </div>
           </motion.div>
-        ) : (
+        )}
+
+        {(isDesktop || view === 'list') && (
           <motion.div
             key="list"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="px-5 mt-4"
+            className="px-5 mt-4 lg:order-2 lg:px-0 lg:mt-0 lg:h-[calc(100vh-9rem)] lg:overflow-y-auto lg:no-scrollbar lg:pr-1"
           >
             <p className="text-faint text-sm mb-4">{t('explore.found', { n: filtered.length })}</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
               {filtered.map((place, i) => (
                 <PlaceCard
                   key={place.id}
@@ -222,6 +230,7 @@ export default function ExplorePage({ isSaved, toggleSave, isVisited, toggleVisi
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
 
       <PlaceDetail
         place={selectedPlace}
