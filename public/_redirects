@@ -1,0 +1,13 @@
+# The app's own pages (src/App.jsx): each address gets the app, and the router shows the page.
+# Listed one by one on purpose. With 404.html there, anything else is an honest 404 — above all a
+# script that isn't up yet while a deploy spreads: the service worker keeps for offline whatever
+# comes back with a status under 400, and once kept, index.html under a script's name is a white
+# screen until the next build. A new route needs its two lines here (with and without the slash).
+/explore       /  200
+/explore/      /  200
+/collections   /  200
+/collections/  /  200
+/friends       /  200
+/friends/      /  200
+/profile       /  200
+/profile/      /  200

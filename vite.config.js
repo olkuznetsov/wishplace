@@ -9,6 +9,11 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
+      workbox: {
+        // Pages answers /404.html with a redirect to a 404: in the offline list it would fail
+        // the whole install, and visitors would never get another update
+        globIgnores: ['**/node_modules/**/*', '404.html'],
+      },
       includeAssets: ['favicon.png', 'apple-touch-icon.png', 'icon.svg'],
       manifest: {
         name: 'Wishplace',

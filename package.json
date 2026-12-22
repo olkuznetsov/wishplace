@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "deploy": "vite build && wrangler pages deploy dist --project-name wishplace --branch main"
+    "deploy": "vite build && CLOUDFLARE_ACCOUNT_ID=40210dc0ddd4948a95a8684632a21eb8 wrangler pages deploy dist --project-name wishplace --branch main"
   },
   "keywords": [],
   "author": "",
